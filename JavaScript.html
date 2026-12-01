@@ -334,7 +334,7 @@ function crearBarra(actual, maximo, categoria) {
  * Soporta abreviaturas: IF, II = Informática; IE, EI = Electrónica
  */
 function crearBadgeCarrera(carrera) {
-  if (!carrera) return '<span class="badge badge-carrera" style="background-color: #6c757d;">N/A</span>';
+  if (!carrera) return '<span class="badge badge-carrera" style="background-color: var(--secondary-color);">N/A</span>';
   var carreraLower = carrera.trim().toLowerCase();
   var bgColor = 'var(--secondary-color)';
   var textColor = '#333';
@@ -351,7 +351,7 @@ function crearBadgeCarrera(carrera) {
     textColor = '#fff';
     label = 'Ing. Informática';
   }
-  return '<span class="badge badge-carrera" style="background-color: ' + bgColor + '; color: ' + textColor + ';">' + label + '</span>';
+  return '<span class="badge badge-carrera" style="background-color: ' + bgColor + '; color: ' + textColor + ';">' + limpiarHTML(label) + '</span>';
 }
 
 /**

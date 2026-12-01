@@ -93,7 +93,7 @@ function hideLoader() {
  * Muestra mensajes de carga rotativos
  */
 function iniciarMensajesCarga() {
-// Los mensajes de carga ahora se obtienen desde CONFIG.LOADING_MESSAGES  var mensajeCarga = document.getElementById("mensajeCarga");
+  var mensajeCarga = document.getElementById("mensajeCarga");
   if (!mensajeCarga) return;
 
   var index = 0;
@@ -249,10 +249,11 @@ function buscarPorApellido(apellido) {
 function mostrarErrorBusqueda(error) {
   var resultadoDiv = document.getElementById("resultado");
   if (resultadoDiv) {
-    resultadoDiv.innerHTML = 
+    var mensajeSeguro = limpiarHTML(error.message || 'No se encontraron resultados');
+    resultadoDiv.innerHTML =
       '<div class="alert alert-danger">' +
         '<h5>❌ Error en la búsqueda</h5>' +
-        '<p>Error: ' + (error.message || 'No se encontraron resultados') + '</p>' +
+        '<p>Error: ' + mensajeSeguro + '</p>' +
         '<hr>' +
         '<p class="mb-0"><strong>Intenta nuevamente</strong> o contacta al DEI si el problema persiste.</p>' +
       '</div>';

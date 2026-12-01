@@ -1,15 +1,4 @@
 /**
- * Página de consulta de créditos (pública)
- */
-function doGet(e) {
-  return HtmlService.createTemplateFromFile('Page')
-    .evaluate()
-    .setTitle('Consulta Créditos DEI')
-    .setFaviconUrl('https://uc.edu.py/favicon.ico')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
-}
-
-/**
  * Script principal de Google Apps Script para el Sistema de Créditos DEI
  * Este archivo solo contiene código que se ejecuta en el servidor
  * Utiliza la biblioteca gestionCreditosDEI para las funciones de búsqueda
@@ -59,15 +48,15 @@ function buscarCreditosPorApellido(apellido) {
 
 /**
  * Función principal que se ejecuta cuando se accede a la aplicación web
+ * @param {Object} e - Parámetros de la solicitud GET
  * @return {HtmlOutput} - Página HTML renderizada
  */
-function doGet() {
-  var template = HtmlService.createTemplateFromFile('Page')
+function doGet(e) {
+  return HtmlService.createTemplateFromFile('Page')
     .evaluate()
     .setTitle('Consulta de Créditos DEI')
     .setFaviconUrl('https://uc.edu.py/favicon.ico')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
-  return template;
 }
 
 /**

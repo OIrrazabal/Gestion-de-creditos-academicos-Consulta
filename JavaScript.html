@@ -349,7 +349,7 @@ function crearBadgeCarrera(carrera) {
   if (!carrera) return '<span class="badge badge-carrera" style="background-color: var(--secondary-color);">N/A</span>';
   var carreraLower = carrera.trim().toLowerCase();
   var bgColor = 'var(--secondary-color)';
-  var textColor = '#333';
+  var textColor = '#1f2937';
   var label = carrera;
   // Detectar Ingeniería Electrónica (texto completo o abreviatura IE/EI)
   if (carreraLower.indexOf('electr') !== -1 || carreraLower === 'ie' || carreraLower === 'ei') {
@@ -493,7 +493,7 @@ function renderVistaSimplificada(datosPagina, nombreAlumno, totalPages) {
               '<th>👤 Estudiante</th>' +
               '<th>🎓 Matrícula</th>' +
               '<th>🏛️ Carrera</th>' +
-              '<th><img src="https://flagcdn.com/w20/us.png" style="height:14px;margin-right:2px;"><img src="https://flagcdn.com/w20/gb.png" style="height:14px;margin-right:4px;"> Suficiencia en Inglés</th>' +
+              '<th><img src="https://flagcdn.com/w20/us.png" style="height:14px;margin-right:2px;" alt=""><img src="https://flagcdn.com/w20/gb.png" style="height:14px;margin-right:4px;" alt=""> Suficiencia en Inglés</th>' +
               '<th>📊 Total de Créditos</th>' +
             '</tr>' +
           '</thead>' +
@@ -520,7 +520,7 @@ function renderVistaSimplificada(datosPagina, nombreAlumno, totalPages) {
             '<th>👤 Estudiante</th>' +
             '<th>🎓 Matrícula</th>' +
             '<th>🏛️ Carrera</th>' +
-            '<th><img src="https://flagcdn.com/w20/us.png" style="height:14px;margin-right:2px;"><img src="https://flagcdn.com/w20/gb.png" style="height:14px;margin-right:4px;"> Suficiencia en Inglés</th>' +
+            '<th><img src="https://flagcdn.com/w20/us.png" style="height:14px;margin-right:2px;" alt=""><img src="https://flagcdn.com/w20/gb.png" style="height:14px;margin-right:4px;" alt=""> Suficiencia en Inglés</th>' +
             '<th>📊 Total de Créditos</th>' +
           '</tr>' +
         '</thead>' +
@@ -999,7 +999,7 @@ function construirTarjetaMovil(estudiante) {
 
     '<div class="mobile-status-row">' +
       '<div class="mobile-status-item ' + suficienciaClass + '">' +
-        '<div class="mobile-status-label"><img src="https://flagcdn.com/w20/us.png" style="height:12px;margin-right:1px;"><img src="https://flagcdn.com/w20/gb.png" style="height:12px;margin-right:3px;"> Inglés</div>' +
+        '<div class="mobile-status-label"><img src="https://flagcdn.com/w20/us.png" style="height:12px;margin-right:1px;" alt=""><img src="https://flagcdn.com/w20/gb.png" style="height:12px;margin-right:3px;" alt=""> Inglés</div>' +
         '<div class="mobile-status-value ' + suficienciaClass + '">' + suficienciaTexto + '</div>' +
       '</div>' +
       '<div class="mobile-status-item ' + creditosClass + '">' +
@@ -1080,7 +1080,7 @@ function construirTarjetaMovilCompleta(estudiante) {
 
     '<div class="mobile-status-row">' +
       '<div class="mobile-status-item ' + suficienciaClass + '">' +
-        '<div class="mobile-status-label"><img src="https://flagcdn.com/w20/us.png" style="height:12px;margin-right:1px;"><img src="https://flagcdn.com/w20/gb.png" style="height:12px;margin-right:3px;"> Inglés</div>' +
+        '<div class="mobile-status-label"><img src="https://flagcdn.com/w20/us.png" style="height:12px;margin-right:1px;" alt=""><img src="https://flagcdn.com/w20/gb.png" style="height:12px;margin-right:3px;" alt=""> Inglés</div>' +
         '<div class="mobile-status-value ' + suficienciaClass + '">' + suficienciaTexto + '</div>' +
       '</div>' +
       '<div class="mobile-status-item ' + creditosClass + '">' +

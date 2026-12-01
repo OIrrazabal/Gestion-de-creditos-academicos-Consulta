@@ -400,6 +400,14 @@ function construirFila(data) {
       '<td style="text-align: center; color: ' + aprobacionColor + '; font-weight: bold;">' +
         (aprobado ? 'APROBADO ' : 'NO APROBADO ') + aprobacionIcono +
       '</td>' +
+      // NOTA: Los nombres de campo de la librería gestionCreditosDEI no coinciden
+      // con los nombres de las categorías mostradas. El mapping correcto es:
+      // data.MateriasCursos      → A (Cursos Optativos, máx 12)
+      // data.Congresos           → B (Congresos/Seminarios, máx 4)
+      // data.AyudantiasPasantias → C (Ayudantías de Cátedra, máx 10)
+      // data.Investigacion       → D (Extensión Universitaria, máx 2)
+      // data.Extension           → E (Pasantías Supervisadas, máx 10)
+      // data.Otros               → F (Otras Actividades, máx 4)
       '<td>' + crearBarra(data.MateriasCursos || 0, 12, 'A') + '</td>' +
       '<td>' + crearBarra(data.Congresos || 0, 4, 'B') + '</td>' +
       '<td>' + crearBarra(data.AyudantiasPasantias || 0, 10, 'C') + '</td>' +

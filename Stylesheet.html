@@ -1296,6 +1296,12 @@ footer a:hover {
   background-color: #f0f4ff;
 }
 
+/* Hover en fila de detalles: el td[colspan] tiene background propio que tapa
+   el background del tr:hover — necesita regla explícita */
+.tabla-completa tbody tr:hover td[colspan] {
+  background-color: #f0f4ff;
+}
+
 /* Fila de detalles (Ver Detalles) más compacta */
 .tabla-completa tbody tr td[colspan] {
   padding: 8px 6px;

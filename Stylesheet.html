@@ -7,6 +7,20 @@
   --warning-color: #ffc107;
   --danger-color: #dc3545;
   --info-color: #17a2b8;
+
+  /* Colores por categoría */
+  --cat-a-start: #3B82F6;
+  --cat-a-end:   #60A5FA;
+  --cat-b-start: #8B5CF6;
+  --cat-b-end:   #A78BFA;
+  --cat-c-start: #F59E0B;
+  --cat-c-end:   #FBBF24;
+  --cat-d-start: #10B981;
+  --cat-d-end:   #34D399;
+  --cat-e-start: #EF4444;
+  --cat-e-end:   #F87171;
+  --cat-f-start: #6366F1;
+  --cat-f-end:   #818CF8;
 }
 
 body {
@@ -1323,4 +1337,21 @@ footer a:hover {
   color: var(--primary-color);
   font-weight: 700;
 }
+
+/* ============================
+   Category color modifiers
+   ============================ */
+.category-accent--a { background: linear-gradient(90deg, var(--cat-a-start), var(--cat-a-end)); }
+.category-accent--b { background: linear-gradient(90deg, var(--cat-b-start), var(--cat-b-end)); }
+.category-accent--c { background: linear-gradient(90deg, var(--cat-c-start), var(--cat-c-end)); }
+.category-accent--d { background: linear-gradient(90deg, var(--cat-d-start), var(--cat-d-end)); }
+.category-accent--e { background: linear-gradient(90deg, var(--cat-e-start), var(--cat-e-end)); }
+.category-accent--f { background: linear-gradient(90deg, var(--cat-f-start), var(--cat-f-end)); }
+
+.category-badge--a { background-color: var(--cat-a-start); }
+.category-badge--b { background-color: var(--cat-b-start); }
+.category-badge--c { background-color: var(--cat-c-start); }
+.category-badge--d { background-color: var(--cat-d-start); }
+.category-badge--e { background-color: var(--cat-e-start); }
+.category-badge--f { background-color: var(--cat-f-start); }
 </style>

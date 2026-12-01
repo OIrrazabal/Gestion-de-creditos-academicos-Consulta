@@ -318,7 +318,7 @@ function displayResults(results) {
  */
 function crearBarra(actual, maximo, categoria) {
   var porcentaje = Math.min((actual / maximo) * 100, 100);
-  var color = porcentaje === 100 ? '#28a745' : porcentaje >= 75 ? '#ffc107' : '#dc3545';
+  var color = porcentaje === 100 ? 'var(--success-color)' : porcentaje >= 75 ? 'var(--warning-color)' : 'var(--danger-color)';
   
   return '<div style="position: relative;">' +
     '<span style="font-weight: bold;">' + actual + '/' + maximo + '</span>' +
@@ -336,19 +336,22 @@ function crearBarra(actual, maximo, categoria) {
 function crearBadgeCarrera(carrera) {
   if (!carrera) return '<span class="badge badge-carrera" style="background-color: #6c757d;">N/A</span>';
   var carreraLower = carrera.trim().toLowerCase();
-  var bgColor = '#6c757d'; // gris por defecto
+  var bgColor = 'var(--secondary-color)';
+  var textColor = '#333';
   var label = carrera;
   // Detectar Ingeniería Electrónica (texto completo o abreviatura IE/EI)
   if (carreraLower.indexOf('electr') !== -1 || carreraLower === 'ie' || carreraLower === 'ei') {
-    bgColor = '#dc3545'; // rojo
+    bgColor = 'var(--danger-color)';
+    textColor = '#fff';
     label = 'Ing. Electrónica';
   }
   // Detectar Ingeniería Informática (texto completo o abreviatura IF/II)
   else if (carreraLower.indexOf('inform') !== -1 || carreraLower === 'if' || carreraLower === 'ii') {
-    bgColor = '#0d6efd'; // azul
+    bgColor = 'var(--primary-color)';
+    textColor = '#fff';
     label = 'Ing. Informática';
   }
-  return '<span class="badge badge-carrera" style="background-color: ' + bgColor + ';">' + label + '</span>';
+  return '<span class="badge badge-carrera" style="background-color: ' + bgColor + '; color: ' + textColor + ';">' + label + '</span>';
 }
 
 /**
@@ -366,7 +369,7 @@ function construirFila(data) {
   }
   
   var totalCreditos = data.cantidadCreditoAlumnoTotal || 0;
-  var creditosColor = totalCreditos >= 20 ? '#28a745' : '#dc3545';
+  var creditosColor = totalCreditos >= 20 ? 'var(--success-color)' : 'var(--danger-color)';
   var creditosTexto = totalCreditos >= 20 ? ' ✅' : ' (Faltan ' + (20 - totalCreditos) + ')';
   
   // Verificación más robusta para determinar si la suficiencia en inglés está aprobada
@@ -375,7 +378,7 @@ function construirFila(data) {
     var valor = String(data.AprobacionSI).toLowerCase();
     aprobado = valor === 'sí' || valor === 'si' || valor === 'yes' || valor === 'true' || valor === '1' || valor === 'aprobado';
   }
-  var aprobacionColor = aprobado ? '#28a745' : '#dc3545';
+  var aprobacionColor = aprobado ? 'var(--success-color)' : 'var(--danger-color)';
   var aprobacionIcono = aprobado ? '✅' : '❌';
 
   return '<tr>' +

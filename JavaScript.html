@@ -97,6 +97,7 @@ function iniciarMensajesCarga() {
   var mensajeCarga = document.getElementById("mensajeCarga");
   if (!mensajeCarga) return;
 
+  clearInterval(loadingInterval);
   var index = 0;
   loadingInterval = setInterval(function() {
     mensajeCarga.textContent = CONFIG.LOADING_MESSAGES[index];

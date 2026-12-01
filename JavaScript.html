@@ -9,6 +9,7 @@ var allResults = [];
 var currentPage = 1;
 var loadingInterval = null;
 var vistaActual = 'simplificada'; // Nueva variable para controlar la vista
+var resizeTimeout = null;
 
 /**
  * Inicializa la aplicación cuando el DOM está listo
@@ -31,8 +32,8 @@ function inicializarApp() {
   // Agregar listener para cambios de tamaño de ventana
   window.addEventListener('resize', function() {
     // Debounce para evitar demasiadas llamadas
-    clearTimeout(window.resizeTimeout);
-    window.resizeTimeout = setTimeout(function() {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(function() {
       // Re-renderizar la tabla si hay resultados
       if (allResults && allResults.length > 0) {
         renderTablaPaginada();

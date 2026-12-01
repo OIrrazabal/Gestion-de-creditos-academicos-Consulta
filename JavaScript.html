@@ -320,7 +320,30 @@ function crearBarra(actual, maximo, categoria) {
 }
 
 /**
- * Construye una fila de la tabla de resultados
+ * Crea un badge HTML para la carrera del estudiante
+ * Rojo para Ing. Electrónica, Azul para Ing. Informática
+ * Soporta abreviaturas: IF, II = Informática; IE, EI = Electrónica
+ */
+function crearBadgeCarrera(carrera) {
+  if (!carrera) return '<span class="badge badge-carrera" style="background-color: #6c757d;">N/A</span>';
+  var carreraLower = carrera.trim().toLowerCase();
+  var bgColor = '#6c757d'; // gris por defecto
+  var label = carrera;
+  // Detectar Ingeniería Electrónica (texto completo o abreviatura IE/EI)
+  if (carreraLower.indexOf('electr') !== -1 || carreraLower === 'ie' || carreraLower === 'ei') {
+    bgColor = '#dc3545'; // rojo
+    label = 'Ing. Electrónica';
+  }
+  // Detectar Ingeniería Informática (texto completo o abreviatura IF/II)
+  else if (carreraLower.indexOf('inform') !== -1 || carreraLower === 'if' || carreraLower === 'ii') {
+    bgColor = '#0d6efd'; // azul
+    label = 'Ing. Informática';
+  }
+  return '<span class="badge badge-carrera" style="background-color: ' + bgColor + ';">' + label + '</span>';
+}
+
+/**
+ * Construye una fila de la tabla de resultados (vista completa)
  */
 function construirFila(data) {
   var nombreLimpio = limpiarHTML(data.nombreAlumno || '');
@@ -348,7 +371,8 @@ function construirFila(data) {
 
   return '<tr>' +
       '<td>' + nombreLimpio + '</td>' +
-      '<td>' + (data.carrera || '') + '</td>' +
+      '<td>' + limpiarHTML(data.matricula || 'N/A') + '</td>' +
+      '<td>' + crearBadgeCarrera(data.carrera) + '</td>' +
       '<td style="text-align: center; color: ' + aprobacionColor + '; font-weight: bold;">' +
         (aprobado ? 'APROBADO ' : 'NO APROBADO ') + aprobacionIcono +
       '</td>' +
@@ -362,7 +386,7 @@ function construirFila(data) {
         totalCreditos + '/20' + creditosTexto +
       '</td>' +
     '</tr>' +
-    '<tr><td colspan="10" class="text-center">' + detalleHtml + '</td></tr>';
+    '<tr><td colspan="11" class="text-center">' + detalleHtml + '</td></tr>';
 }
 
 /**
@@ -444,7 +468,8 @@ function renderVistaSimplificada(datosPagina, nombreAlumno, totalPages) {
             '<tr>' +
               '<th>👤 Estudiante</th>' +
               '<th>🎓 Matrícula</th>' +
-              '<th>🇬🇧 Suficiencia en Inglés</th>' +
+              '<th>🏛️ Carrera</th>' +
+              '<th><img src="https://flagcdn.com/w20/us.png" style="height:14px;margin-right:2px;"><img src="https://flagcdn.com/w20/gb.png" style="height:14px;margin-right:4px;"> Suficiencia en Inglés</th>' +
               '<th>📊 Total de Créditos</th>' +
             '</tr>' +
           '</thead>' +
@@ -470,7 +495,8 @@ function renderVistaSimplificada(datosPagina, nombreAlumno, totalPages) {
           '<tr>' +
             '<th>👤 Estudiante</th>' +
             '<th>🎓 Matrícula</th>' +
-            '<th>🇬🇧 Suficiencia en Inglés</th>' +
+            '<th>🏛️ Carrera</th>' +
+            '<th><img src="https://flagcdn.com/w20/us.png" style="height:14px;margin-right:2px;"><img src="https://flagcdn.com/w20/gb.png" style="height:14px;margin-right:4px;"> Suficiencia en Inglés</th>' +
             '<th>📊 Total de Créditos</th>' +
           '</tr>' +
         '</thead>' +
@@ -500,20 +526,21 @@ function renderVistaCompleta(datosPagina, nombreAlumno, totalPages) {
       '<div class="mobile-card-container">' +
         datosPagina.map(construirTarjetaMovilCompleta).join('') +
       '</div>' +
-      '<div class="table-responsive d-none" id="tabla-resultados">' +
-        '<table class="table table-bordered table-hover">' +
+      '<div class="table-responsive tabla-completa-wrapper d-none" id="tabla-resultados">' +
+        '<table class="table table-bordered table-hover tabla-completa">' +
           '<thead>' +
             '<tr>' +
-              '<th>Alumno/a</th>' +
-              '<th>Carrera</th>' +
-              '<th>Suficiencia en Inglés<br><span class="requisito-obligatorio">(Requisito obligatorio)</span></th>' +
-              '<th>Cursos Optativos (A) máx: 12</th>' +
-              '<th>Conferencias/Congresos/Seminarios (B) máx: 4</th>' +
-              '<th>Ayudantías de Cátedra (C) máx: 10</th>' +
-              '<th>Extensión Universitaria (D) máx: 2</th>' +
-              '<th>Pasantías Supervizadas (E) máx: 10<br><span class="requisito-obligatorio">(Obligatorio)</span></th>' +
-              '<th>Otros (F) máx: 4</th>' +
-              '<th>Total Créditos<br><span class="requisito-obligatorio">(Meta: 20)</span></th>' +
+              '<th class="th-alumno">Alumno/a</th>' +
+              '<th class="th-matricula">Matrícula</th>' +
+              '<th class="th-carrera">Carrera</th>' +
+              '<th class="th-ingles">Inglés<br><span class="requisito-obligatorio">(Obligatorio)</span></th>' +
+              '<th class="th-credito">Cursos<br><small>(A) máx 12</small></th>' +
+              '<th class="th-credito">Congresos<br><small>(B) máx 4</small></th>' +
+              '<th class="th-credito">Ayudantías<br><small>(C) máx 10</small></th>' +
+              '<th class="th-credito">Extensión<br><small>(D) máx 2</small></th>' +
+              '<th class="th-credito">Pasantías<br><small>(E) máx 10</small><br><span class="requisito-obligatorio">(Oblig.)</span></th>' +
+              '<th class="th-credito">Otros<br><small>(F) máx 4</small></th>' +
+              '<th class="th-total">Total<br><span class="requisito-obligatorio">(Meta: 20)</span></th>' +
             '</tr>' +
           '</thead>' +
           '<tbody>' +
@@ -532,20 +559,21 @@ function renderVistaCompleta(datosPagina, nombreAlumno, totalPages) {
       '<h4 class="mb-0">📊 Vista Completa</h4>' +
       '<button id="btnExportarPDF" class="btn btn-danger" onclick="exportarAPDF(\'' + nombreAlumno + '\')"><i class="bi bi-file-earmark-pdf"></i> Exportar a PDF</button>' +
     '</div>' +
-    '<div class="table-responsive" id="tabla-resultados">' +
-      '<table class="table table-bordered table-hover">' +
+    '<div class="table-responsive tabla-completa-wrapper" id="tabla-resultados">' +
+      '<table class="table table-bordered table-hover tabla-completa">' +
         '<thead>' +
           '<tr>' +
-            '<th>Alumno/a</th>' +
-            '<th>Carrera</th>' +
-            '<th>Suficiencia en Inglés<br><span class="requisito-obligatorio">(Requisito obligatorio)</span></th>' +
-            '<th>Cursos Optativos (A) máx: 12</th>' +
-            '<th>Conferencias/Congresos/Seminarios (B) máx: 4</th>' +
-            '<th>Ayudantías de Cátedra (C) máx: 10</th>' +
-            '<th>Extensión Universitaria (D) máx: 2</th>' +
-            '<th>Pasantías Supervizadas (E) máx: 10<br><span class="requisito-obligatorio">(Obligatorio)</span></th>' +
-            '<th>Otros (F) máx: 4</th>' +
-            '<th>Total Créditos<br><span class="requisito-obligatorio">(Meta: 20)</span></th>' +
+            '<th class="th-alumno">Alumno/a</th>' +
+            '<th class="th-matricula">Matrícula</th>' +
+            '<th class="th-carrera">Carrera</th>' +
+            '<th class="th-ingles">Inglés<br><span class="requisito-obligatorio">(Obligatorio)</span></th>' +
+            '<th class="th-credito">Cursos<br><small>(A) máx 12</small></th>' +
+            '<th class="th-credito">Congresos<br><small>(B) máx 4</small></th>' +
+            '<th class="th-credito">Ayudantías<br><small>(C) máx 10</small></th>' +
+            '<th class="th-credito">Extensión<br><small>(D) máx 2</small></th>' +
+            '<th class="th-credito">Pasantías<br><small>(E) máx 10</small><br><span class="requisito-obligatorio">(Oblig.)</span></th>' +
+            '<th class="th-credito">Otros<br><small>(F) máx 4</small></th>' +
+            '<th class="th-total">Total<br><span class="requisito-obligatorio">(Meta: 20)</span></th>' +
           '</tr>' +
         '</thead>' +
         '<tbody>' +
@@ -568,8 +596,8 @@ function construirFilaSimplificada(estudiante) {
   var totalCreditos = estudiante.cantidadCreditoAlumnoTotal || 0;
   
   // Suficiencia en inglés
-  var suficienciaTexto = 'No especificado';
-  var suficienciaClass = 'bg-secondary';
+  var suficienciaTexto = 'No Aprobado';
+  var suficienciaClass = 'bg-danger';
   
   if (estudiante.AprobacionSI) {
     var aprobacion = String(estudiante.AprobacionSI).toLowerCase();
@@ -589,6 +617,7 @@ function construirFilaSimplificada(estudiante) {
   return '<tr>' +
     '<td><strong>' + nombre + '</strong></td>' +
     '<td>' + matricula + '</td>' +
+    '<td>' + crearBadgeCarrera(estudiante.carrera) + '</td>' +
     '<td><span class="badge ' + suficienciaClass + '">' + suficienciaTexto + '</span></td>' +
     '<td>' +
       '<span class="badge ' + creditosClass + ' fs-6">' + totalCreditos + '/20</span> ' +
@@ -662,11 +691,24 @@ function mostrarHistorial() {
   });
   var todos = matriculasConTipo.concat(apellidosConTipo);
 
+  if (todos.length === 0) {
+    historialDiv.innerHTML = '<li class="historial-empty">No hay búsquedas recientes</li>';
+    return;
+  }
+
   todos.slice(0, MAX_HISTORIAL_ITEMS).forEach(function(item) {
     var li = document.createElement('li');
-    li.className = 'list-group-item list-group-item-action';
-    li.textContent = item.valor + ' (' + item.tipo + ')';
-    li.style.cursor = 'pointer';
+    li.className = 'historial-item';
+    
+    var icon = item.tipo === 'matricula' ? '🎓' : '👤';
+    var badgeClass = item.tipo === 'matricula' ? 'matricula' : 'apellido';
+    var badgeText = item.tipo === 'matricula' ? 'Matrícula' : 'Apellido';
+    
+    li.innerHTML = 
+      '<span class="historial-item-icon">' + icon + '</span>' +
+      '<span class="historial-item-value">' + item.valor + '</span>' +
+      '<span class="historial-item-badge ' + badgeClass + '">' + badgeText + '</span>';
+    
     li.onclick = function() {
       if (item.tipo === 'matricula') {
         document.getElementById("matricula").value = item.valor;
@@ -679,6 +721,18 @@ function mostrarHistorial() {
     };
     historialDiv.appendChild(li);
   });
+}
+
+/**
+ * Toggle para mostrar/ocultar el historial
+ */
+function toggleHistorial() {
+  var container = document.getElementById('historialContainer');
+  var icon = document.getElementById('historialToggleIcon');
+  if (container && icon) {
+    container.classList.toggle('collapsed');
+    icon.classList.toggle('collapsed');
+  }
 }
 
 /**
@@ -883,13 +937,13 @@ function construirTarjetaMovil(estudiante) {
       '<div class="mobile-student-avatar">' + iniciales + '</div>' +
       '<div class="mobile-student-info">' +
         '<h6>' + nombre + '</h6>' +
-        '<div class="text-muted">' + carrera + ' • ' + matricula + '</div>' +
+        '<div class="text-muted">' + crearBadgeCarrera(carrera) + ' <span style="margin-left: 6px;">' + matricula + '</span></div>' +
       '</div>' +
     '</div>' +
     
     '<div class="mobile-status-row">' +
       '<div class="mobile-status-item ' + suficienciaClass + '">' +
-        '<div class="mobile-status-label">🇬🇧 Inglés</div>' +
+        '<div class="mobile-status-label"><img src="https://flagcdn.com/w20/us.png" style="height:12px;margin-right:1px;"><img src="https://flagcdn.com/w20/gb.png" style="height:12px;margin-right:3px;"> Inglés</div>' +
         '<div class="mobile-status-value ' + suficienciaClass + '">' + suficienciaTexto + '</div>' +
       '</div>' +
       '<div class="mobile-status-item ' + creditosClass + '">' +
@@ -964,13 +1018,13 @@ function construirTarjetaMovilCompleta(estudiante) {
       '<div class="mobile-student-avatar">' + iniciales + '</div>' +
       '<div class="mobile-student-info">' +
         '<h6>' + nombre + '</h6>' +
-        '<div class="text-muted">' + carrera + ' • ' + matricula + '</div>' +
+        '<div class="text-muted">' + crearBadgeCarrera(carrera) + ' <span style="margin-left: 6px;">' + matricula + '</span></div>' +
       '</div>' +
     '</div>' +
     
     '<div class="mobile-status-row">' +
       '<div class="mobile-status-item ' + suficienciaClass + '">' +
-        '<div class="mobile-status-label">🇬🇧 Inglés</div>' +
+        '<div class="mobile-status-label"><img src="https://flagcdn.com/w20/us.png" style="height:12px;margin-right:1px;"><img src="https://flagcdn.com/w20/gb.png" style="height:12px;margin-right:3px;"> Inglés</div>' +
         '<div class="mobile-status-value ' + suficienciaClass + '">' + suficienciaTexto + '</div>' +
       '</div>' +
       '<div class="mobile-status-item ' + creditosClass + '">' +

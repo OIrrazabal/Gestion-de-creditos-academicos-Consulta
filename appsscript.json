@@ -1,7 +1,7 @@
 {
   "timeZone": "America/Asuncion",
   "exceptionLogging": "STACKDRIVER",
-  "runtimeVersion": "DEPRECATED_ES5",
+  "runtimeVersion": "V8",
   "dependencies": {
     "libraries": [
       {

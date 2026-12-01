@@ -38,7 +38,7 @@
             <label for="matricula" class="form-label">Matrícula</label>
             <div class="input-group-custom">
               <span class="input-icon">🎓</span>
-              <input type="text" class="form-control" id="matricula" placeholder="Ej: Y00112" autocomplete="off">
+              <input type="text" class="form-control" id="matricula" placeholder="Ej: Y00112" autocomplete="off" aria-describedby="matriculaError">
             </div>
             <small id="matriculaError" class="form-error d-none">La matrícula debe ser alfanumérica (sin espacios ni símbolos).</small>
           </div>
@@ -47,7 +47,7 @@
             <label for="apellido" class="form-label">Apellido</label>
             <div class="input-group-custom">
               <span class="input-icon">👤</span>
-              <input type="text" class="form-control" id="apellido" placeholder="Ej: Villalba" autocomplete="off">
+              <input type="text" class="form-control" id="apellido" placeholder="Ej: Villalba" autocomplete="off" aria-describedby="apellidoError">
             </div>
             <small id="apellidoError" class="form-error d-none">Ingrese al menos 3 letras para buscar por apellido.</small>
           </div>
@@ -60,10 +60,10 @@
         </div>
 
         <div id="historial" class="historial-section mt-3">
-          <div class="historial-header" onclick="toggleHistorial()">
+          <button class="historial-header" onclick="toggleHistorial()" aria-expanded="true" aria-controls="historialContainer">
             <span class="historial-title">🕘 Búsquedas recientes</span>
-            <span class="historial-toggle" id="historialToggleIcon">▾</span>
-          </div>
+            <span class="historial-toggle" id="historialToggleIcon" aria-hidden="true">▾</span>
+          </button>
           <div id="historialContainer" class="historial-container">
             <ul class="historial-list" id="historialLista"></ul>
           </div>
@@ -126,7 +126,7 @@
                 <span class="category-max-badge" style="background-color: #3B82F6;">máx 12</span>
               </div>
               <p class="card-text flex-grow-1">Asignaturas cursadas en carreras afines de la misma Facultad, otras facultades de la Universidad o universidades nacionales o extranjeras.</p>
-              <button class="category-details-btn" onclick="toggleDetails('details-a')">Ver más detalles</button>
+              <button class="category-details-btn" onclick="toggleDetails('details-a', this)" aria-expanded="false" aria-controls="details-a">Ver más detalles</button>
               <div id="details-a" class="category-details">
                 <h6>📋 Requisitos y Especificaciones:</h6>
                 <ul>
@@ -156,7 +156,7 @@
                 <span class="category-max-badge" style="background-color: #8B5CF6;">máx 4</span>
               </div>
               <p class="card-text flex-grow-1">Eventos académicos organizados por instituciones competentes que aporten a la formación del ingeniero/a con aprobación del DEI.</p>
-              <button class="category-details-btn" onclick="toggleDetails('details-b')">Ver más detalles</button>
+              <button class="category-details-btn" onclick="toggleDetails('details-b', this)" aria-expanded="false" aria-controls="details-b">Ver más detalles</button>
               <div id="details-b" class="category-details">
                 <h6>📋 Requisitos y Especificaciones:</h6>
                 <ul>
@@ -188,7 +188,7 @@
                 <span class="category-max-badge" style="background-color: #F59E0B;">máx 10</span>
               </div>
               <p class="card-text flex-grow-1">Apoyo a actividades docentes, principalmente en prácticas y laboratorios, bajo la supervisión del Departamento.</p>
-              <button class="category-details-btn" onclick="toggleDetails('details-c')">Ver más detalles</button>
+              <button class="category-details-btn" onclick="toggleDetails('details-c', this)" aria-expanded="false" aria-controls="details-c">Ver más detalles</button>
               <div id="details-c" class="category-details">
                 <h6>📋 Requisitos y Especificaciones:</h6>
                 <ul>
@@ -220,7 +220,7 @@
                 <span class="category-max-badge" style="background-color: #10B981;">máx 2</span>
               </div>
               <p class="card-text flex-grow-1">Actividades humanísticas, educativas o tecnológicas que fortalecen la identidad cristiana y aportan al desarrollo profesional.</p>
-              <button class="category-details-btn" onclick="toggleDetails('details-d')">Ver más detalles</button>
+              <button class="category-details-btn" onclick="toggleDetails('details-d', this)" aria-expanded="false" aria-controls="details-d">Ver más detalles</button>
               <div id="details-d" class="category-details">
                 <h6>📋 Requisitos y Especificaciones:</h6>
                 <ul>
@@ -253,7 +253,7 @@
               <div class="category-obligatorio-alert">
                 ⚠️ Obligatorio — mínimo 7 créditos requeridos
               </div>
-              <button class="category-details-btn" onclick="toggleDetails('details-e')">Ver más detalles</button>
+              <button class="category-details-btn" onclick="toggleDetails('details-e', this)" aria-expanded="false" aria-controls="details-e">Ver más detalles</button>
               <div id="details-e" class="category-details">
                 <h6>📋 Requisitos y Especificaciones:</h6>
                 <ul>
@@ -284,7 +284,7 @@
                 <span class="category-max-badge" style="background-color: #6366F1;">máx 4</span>
               </div>
               <p class="card-text flex-grow-1">Toda otra actividad validada por el Comité del DEI que contribuya a la formación integral del profesional.</p>
-              <button class="category-details-btn" onclick="toggleDetails('details-f')">Ver más detalles</button>
+              <button class="category-details-btn" onclick="toggleDetails('details-f', this)" aria-expanded="false" aria-controls="details-f">Ver más detalles</button>
               <div id="details-f" class="category-details">
                 <h6>📋 Requisitos y Especificaciones:</h6>
                 <ul>
@@ -322,7 +322,7 @@
                   <p class="card-text mb-0">Se debe alcanzar al menos nivel <strong>B1 (Intermedio)</strong> según el Marco Común Europeo de Referencia (MCER). Es requisito para la presentación de Tema de PFC.</p>
                 </div>
                 <div class="col-md-4 text-md-end mt-3 mt-md-0">
-                  <button class="category-details-btn" onclick="toggleDetails('details-ingles')" style="max-width: 250px; margin-left: auto;">Ver más detalles</button>
+                  <button class="category-details-btn" onclick="toggleDetails('details-ingles', this)" aria-expanded="false" aria-controls="details-ingles" style="max-width: 250px; margin-left: auto;">Ver más detalles</button>
                 </div>
               </div>
               <div id="details-ingles" class="category-details">
@@ -405,8 +405,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <?!= include('ConfigJS'); ?>
   <?!= include('JavaScript'); ?>
 </body>

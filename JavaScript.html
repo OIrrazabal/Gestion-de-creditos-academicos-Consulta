@@ -138,11 +138,15 @@ function mostrarError(campo, mensaje) {
     mensaje = null;
   }
   var errorElement = document.getElementById(campo + "Error");
+  var inputElement = document.getElementById(campo);
   if (errorElement) {
     if (mensaje) {
       errorElement.textContent = mensaje;
     }
     errorElement.classList.remove("d-none");
+  }
+  if (inputElement) {
+    inputElement.setAttribute('aria-invalid', 'true');
   }
 }
 
@@ -150,11 +154,15 @@ function mostrarError(campo, mensaje) {
  * Oculta todos los errores de validación
  */
 function ocultarErrores() {
-  var errores = ['matriculaError', 'apellidoError'];
-  errores.forEach(function(errorId) {
-    var errorElement = document.getElementById(errorId);
+  var campos = ['matricula', 'apellido'];
+  campos.forEach(function(campo) {
+    var errorElement = document.getElementById(campo + "Error");
+    var inputElement = document.getElementById(campo);
     if (errorElement) {
       errorElement.classList.add("d-none");
+    }
+    if (inputElement) {
+      inputElement.removeAttribute('aria-invalid');
     }
   });
 }
@@ -631,10 +639,17 @@ function construirFilaSimplificada(estudiante) {
  * Renderiza los botones de paginación
  */
 function renderPaginacion(totalPages) {
-  var botones = '';
+  if (totalPages <= 1) return '';
+  var botones = '<nav aria-label="Paginación de resultados"><div>';
   for (var i = 1; i <= totalPages; i++) {
-    botones += '<button class="pagination-btn ' + (i === currentPage ? 'active' : '') + '" onclick="irAPagina(' + i + ')">' + i + '</button>';
+    var isCurrent = i === currentPage;
+    botones += '<button class="pagination-btn ' + (isCurrent ? 'active' : '') + '"' +
+      ' onclick="irAPagina(' + i + ')"' +
+      ' aria-label="Página ' + i + '"' +
+      (isCurrent ? ' aria-current="page"' : '') +
+      '>' + i + '</button>';
   }
+  botones += '</div></nav>';
   return botones;
 }
 
@@ -730,28 +745,31 @@ function mostrarHistorial() {
 function toggleHistorial() {
   var container = document.getElementById('historialContainer');
   var icon = document.getElementById('historialToggleIcon');
+  var btn = document.querySelector('.historial-header');
   if (container && icon) {
-    container.classList.toggle('collapsed');
+    var isCollapsed = container.classList.toggle('collapsed');
     icon.classList.toggle('collapsed');
+    if (btn) btn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
   }
 }
 
 /**
  * Muestra/oculta detalles de categorías
  */
-function toggleDetails(detailsId) {
+function toggleDetails(detailsId, button) {
   var detailsElement = document.getElementById(detailsId);
-  var button = event.target;
-  
+
   if (!detailsElement || !button) return;
-  
+
   if (detailsElement.classList.contains('show')) {
     detailsElement.classList.remove('show');
     button.textContent = 'Ver más detalles';
+    button.setAttribute('aria-expanded', 'false');
     button.style.background = 'linear-gradient(135deg, #28a745 0%, #20c997 100%)';
   } else {
     detailsElement.classList.add('show');
     button.textContent = 'Ocultar detalles';
+    button.setAttribute('aria-expanded', 'true');
     button.style.background = 'linear-gradient(135deg, #dc3545 0%, #fd7e14 100%)';
   }
 }
@@ -760,19 +778,37 @@ function toggleDetails(detailsId) {
  * Exporta los resultados a un archivo PDF
  * @param {string} nombreAlumno - Nombre del alumno para incluir en el título del PDF
  */
+function cargarScriptPDF(src, callback) {
+  var script = document.createElement('script');
+  script.src = src;
+  script.onload = callback;
+  document.head.appendChild(script);
+}
+
 function exportarAPDF(nombreAlumno) {
+  // Cargar jsPDF y html2canvas de forma diferida si no están disponibles
+  if (!window.jspdf || !window.html2canvas) {
+    var jspdfUrl = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    var html2canvasUrl = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    cargarScriptPDF(jspdfUrl, function() {
+      cargarScriptPDF(html2canvasUrl, function() {
+        exportarAPDF(nombreAlumno);
+      });
+    });
+    return;
+  }
+
   // Mostrar indicador de carga durante la generación del PDF
   var resultadoDiv = document.getElementById("resultado");
-  var resultadosContainer = document.getElementById("resultados-container");
   var loadingOverlay = document.createElement("div");
   loadingOverlay.className = "pdf-loading-overlay";
-  loadingOverlay.innerHTML = 
+  loadingOverlay.innerHTML =
     '<div class="pdf-loading-content">' +
       '<div class="spinner"></div>' +
       '<p>Generando PDF, por favor espere...</p>' +
     '</div>';
   resultadoDiv.appendChild(loadingOverlay);
-  
+
   try {
     // Importamos jsPDF desde el objeto global
     var { jsPDF } = window.jspdf;

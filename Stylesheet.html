@@ -266,6 +266,10 @@ body {
   padding: 6px 4px;
   border-radius: 6px;
   transition: background-color 0.2s ease;
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
 }
 
 .historial-header:hover {
@@ -480,9 +484,13 @@ body {
 }
 
 .pagination-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   margin: 5px 3px;
-  padding: 5px 12px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
   background-color: #f8f9fa;
   border: 1px solid #dee2e6;
   color: var(--primary-color);

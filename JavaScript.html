@@ -363,7 +363,7 @@ function construirFila(data) {
   var enlaceValido = esURLValida(enlace);
   var detalleHtml = '';
   if (enlaceValido) {
-    detalleHtml = '<a href="' + enlace + '" target="_blank" class="detail-btn btn btn-primary">Ver Detalles</a>';
+    detalleHtml = '<a href="' + enlace + '" target="_blank" rel="noopener noreferrer" class="detail-btn btn btn-primary">Ver Detalles</a>';
   } else {
     detalleHtml = '<button class="detail-btn btn btn-secondary" disabled style="opacity:0.7;cursor:not-allowed;">Sin detalles disponibles</button>';
   }
@@ -968,10 +968,10 @@ function construirTarjetaMovil(estudiante) {
   // Enlace de detalles
   var enlace = typeof estudiante.enlaceAlumno === 'string' ? estudiante.enlaceAlumno.trim() : '';
   var enlaceValido = esURLValida(enlace);
-  var detalleHtml = enlaceValido ? 
-    '<a href="' + enlace + '" target="_blank" class="mobile-detail-btn primary">Ver Detalles</a>' :
+  var detalleHtml = enlaceValido ?
+    '<a href="' + enlace + '" target="_blank" rel="noopener noreferrer" class="mobile-detail-btn primary">Ver Detalles</a>' :
     '<span class="mobile-detail-btn disabled">Sin detalles</span>';
-  
+
   return '<div class="mobile-student-card">' +
     '<div class="mobile-card-header">' +
       '<div class="mobile-student-avatar">' + iniciales + '</div>' +
@@ -980,7 +980,7 @@ function construirTarjetaMovil(estudiante) {
         '<div class="text-muted">' + crearBadgeCarrera(carrera) + ' <span style="margin-left: 6px;">' + matricula + '</span></div>' +
       '</div>' +
     '</div>' +
-    
+
     '<div class="mobile-status-row">' +
       '<div class="mobile-status-item ' + suficienciaClass + '">' +
         '<div class="mobile-status-label"><img src="https://flagcdn.com/w20/us.png" style="height:12px;margin-right:1px;"><img src="https://flagcdn.com/w20/gb.png" style="height:12px;margin-right:3px;"> Inglés</div>' +
@@ -991,13 +991,13 @@ function construirTarjetaMovil(estudiante) {
         '<div class="mobile-status-value ' + creditosClass + '">' + creditosTexto + '</div>' +
       '</div>' +
     '</div>' +
-    
+
     '<div class="mobile-total-credits ' + (creditosCompletos ? 'complete' : '') + '">' +
       '<div class="mobile-total-label">Total de Créditos</div>' +
       '<div class="mobile-total-value">' + creditosTexto + '</div>' +
       '<div style="font-size: 12px; opacity: 0.9;">' + creditosSubtexto + '</div>' +
     '</div>' +
-    
+
     '<div class="mobile-card-actions">' +
       detalleHtml +
     '</div>' +
@@ -1049,10 +1049,10 @@ function construirTarjetaMovilCompleta(estudiante) {
   // Enlace de detalles
   var enlace = typeof estudiante.enlaceAlumno === 'string' ? estudiante.enlaceAlumno.trim() : '';
   var enlaceValido = esURLValida(enlace);
-  var detalleHtml = enlaceValido ? 
-    '<a href="' + enlace + '" target="_blank" class="mobile-detail-btn primary">Ver Detalles</a>' :
+  var detalleHtml = enlaceValido ?
+    '<a href="' + enlace + '" target="_blank" rel="noopener noreferrer" class="mobile-detail-btn primary">Ver Detalles</a>' :
     '<span class="mobile-detail-btn disabled">Sin detalles</span>';
-  
+
   return '<div class="mobile-student-card">' +
     '<div class="mobile-card-header">' +
       '<div class="mobile-student-avatar">' + iniciales + '</div>' +
@@ -1061,7 +1061,7 @@ function construirTarjetaMovilCompleta(estudiante) {
         '<div class="text-muted">' + crearBadgeCarrera(carrera) + ' <span style="margin-left: 6px;">' + matricula + '</span></div>' +
       '</div>' +
     '</div>' +
-    
+
     '<div class="mobile-status-row">' +
       '<div class="mobile-status-item ' + suficienciaClass + '">' +
         '<div class="mobile-status-label"><img src="https://flagcdn.com/w20/us.png" style="height:12px;margin-right:1px;"><img src="https://flagcdn.com/w20/gb.png" style="height:12px;margin-right:3px;"> Inglés</div>' +
@@ -1072,7 +1072,7 @@ function construirTarjetaMovilCompleta(estudiante) {
         '<div class="mobile-status-value ' + creditosClass + '">' + creditosTexto + '</div>' +
       '</div>' +
     '</div>' +
-    
+
     '<div class="mobile-credits-grid">' +
       crearBarraMovil(estudiante.MateriasCursos || 0, 12, '📘 Cursos (A)') +
       crearBarraMovil(estudiante.Congresos || 0, 4, '🎓 Congresos (B)') +
@@ -1081,13 +1081,13 @@ function construirTarjetaMovilCompleta(estudiante) {
       crearBarraMovil(estudiante.Extension || 0, 10, '🛠️ Pasantías (E)') +
       crearBarraMovil(estudiante.Otros || 0, 4, '📚 Otros (F)') +
     '</div>' +
-    
+
     '<div class="mobile-total-credits ' + (creditosCompletos ? 'complete' : '') + '">' +
       '<div class="mobile-total-label">Total de Créditos</div>' +
       '<div class="mobile-total-value">' + creditosTexto + '</div>' +
       '<div style="font-size: 12px; opacity: 0.9;">' + creditosSubtexto + '</div>' +
     '</div>' +
-    
+
     '<div class="mobile-card-actions">' +
       detalleHtml +
     '</div>' +

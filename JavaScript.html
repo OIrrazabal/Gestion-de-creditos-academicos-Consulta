@@ -798,6 +798,9 @@ function cargarScriptPDF(src, callback) {
   var script = document.createElement('script');
   script.src = src;
   script.onload = callback;
+  script.onerror = function() {
+    alert('No se pudo cargar la librería necesaria para exportar el PDF. Verifica tu conexión a internet e intenta nuevamente.');
+  };
   document.head.appendChild(script);
 }
 

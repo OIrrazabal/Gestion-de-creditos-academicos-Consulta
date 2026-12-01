@@ -720,14 +720,15 @@ function mostrarHistorial() {
   todos.slice(0, MAX_HISTORIAL_ITEMS).forEach(function(item) {
     var li = document.createElement('li');
     li.className = 'historial-item';
-    
+
     var icon = item.tipo === 'matricula' ? '🎓' : '👤';
     var badgeClass = item.tipo === 'matricula' ? 'matricula' : 'apellido';
     var badgeText = item.tipo === 'matricula' ? 'Matrícula' : 'Apellido';
-    
-    li.innerHTML = 
+    var valorSeguro = limpiarHTML(item.valor);
+
+    li.innerHTML =
       '<span class="historial-item-icon">' + icon + '</span>' +
-      '<span class="historial-item-value">' + item.valor + '</span>' +
+      '<span class="historial-item-value">' + valorSeguro + '</span>' +
       '<span class="historial-item-badge ' + badgeClass + '">' + badgeText + '</span>';
     
     li.onclick = function() {

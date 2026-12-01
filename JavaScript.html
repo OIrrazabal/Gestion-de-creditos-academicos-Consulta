@@ -12,6 +12,16 @@ var vistaActual = 'simplificada'; // Nueva variable para controlar la vista
 var resizeTimeout = null;
 
 /**
+ * Escapa caracteres especiales para contexto de string JavaScript dentro de atributos HTML.
+ * Escapa barras invertidas y comillas simples para prevenir inyección de código.
+ * @param {*} str - Valor a escapar (se convierte a string)
+ * @returns {string} - String escapado
+ */
+function escaparParaJS(str) {
+  return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+
+/**
  * Inicializa la aplicación cuando el DOM está listo
  */
 function inicializarApp() {
@@ -471,7 +481,7 @@ function renderVistaSimplificada(datosPagina, nombreAlumno, totalPages) {
     return '<div id="resultados-container" class="mt-4 vista-simplificada">' +
       '<div class="d-flex justify-content-between align-items-center mb-3">' +
         '<h4 class="mb-0">📋 Vista Simplificada</h4>' +
-        '<button id="btnExportarPDF" class="btn btn-danger btn-sm" onclick="exportarAPDF(\'' + nombreAlumno + '\')">📄 PDF</button>' +
+        '<button id="btnExportarPDF" class="btn btn-danger btn-sm" onclick="exportarAPDF(\'' + escaparParaJS(nombreAlumno) + '\')">📄 PDF</button>' +
       '</div>' +
       '<div class="mobile-card-container">' +
         datosPagina.map(construirTarjetaMovil).join('') +
@@ -501,7 +511,7 @@ function renderVistaSimplificada(datosPagina, nombreAlumno, totalPages) {
   return '<div id="resultados-container" class="mt-4 vista-simplificada">' +
     '<div class="d-flex justify-content-between align-items-center mb-3">' +
       '<h4 class="mb-0">📋 Vista Simplificada</h4>' +
-      '<button id="btnExportarPDF" class="btn btn-danger" onclick="exportarAPDF(\'' + nombreAlumno + '\')">📄 Exportar a PDF</button>' +
+      '<button id="btnExportarPDF" class="btn btn-danger" onclick="exportarAPDF(\'' + escaparParaJS(nombreAlumno) + '\')">📄 Exportar a PDF</button>' +
     '</div>' +
     '<div class="table-responsive" id="tabla-resultados">' +
       '<table class="table table-bordered table-hover">' +
@@ -535,7 +545,7 @@ function renderVistaCompleta(datosPagina, nombreAlumno, totalPages) {
     return '<div id="resultados-container" class="mt-4 vista-completa">' +
       '<div class="d-flex justify-content-between align-items-center mb-3">' +
         '<h4 class="mb-0">📊 Vista Completa</h4>' +
-        '<button id="btnExportarPDF" class="btn btn-danger btn-sm" onclick="exportarAPDF(\'' + nombreAlumno + '\')">📄 PDF</button>' +
+        '<button id="btnExportarPDF" class="btn btn-danger btn-sm" onclick="exportarAPDF(\'' + escaparParaJS(nombreAlumno) + '\')">📄 PDF</button>' +
       '</div>' +
       '<div class="mobile-card-container">' +
         datosPagina.map(construirTarjetaMovilCompleta).join('') +
@@ -571,7 +581,7 @@ function renderVistaCompleta(datosPagina, nombreAlumno, totalPages) {
   return '<div id="resultados-container" class="mt-4 vista-completa">' +
     '<div class="d-flex justify-content-between align-items-center mb-3">' +
       '<h4 class="mb-0">📊 Vista Completa</h4>' +
-      '<button id="btnExportarPDF" class="btn btn-danger" onclick="exportarAPDF(\'' + nombreAlumno + '\')">📄 Exportar a PDF</button>' +
+      '<button id="btnExportarPDF" class="btn btn-danger" onclick="exportarAPDF(\'' + escaparParaJS(nombreAlumno) + '\')">📄 Exportar a PDF</button>' +
     '</div>' +
     '<div class="table-responsive tabla-completa-wrapper" id="tabla-resultados">' +
       '<table class="table table-bordered table-hover tabla-completa">' +

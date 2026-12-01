@@ -1353,4 +1353,25 @@ footer a:hover {
 .category-badge--d { background-color: var(--cat-d-start); }
 .category-badge--e { background-color: var(--cat-e-start); }
 .category-badge--f { background-color: var(--cat-f-start); }
+
+/* ============================
+   Respeto por prefers-reduced-motion (WCAG 2.3.3)
+   ============================ */
+@media (prefers-reduced-motion: reduce) {
+  .search-form-card::before {
+    animation: none;
+  }
+
+  .loader-content {
+    animation: none;
+  }
+
+  .spinner {
+    animation: none;
+  }
+
+  .progress-fill {
+    animation: none;
+  }
+}
 </style>
